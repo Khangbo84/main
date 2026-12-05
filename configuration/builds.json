@@ -1,5 +1,21 @@
 [
   {
+    "title": "Lush House",
+    "author": "Khangbo84",
+    "desc": "Ngôi nhà tươi tốt,là nơi phù hợp cho bàn enchant và lưu trữ đồ\n Lưu ý:Đây là holoprint,bạn cần cài pack và đặt armor stand để sử dụng",
+    "image": "lush_house.png",
+    "type": "official",
+    "gallery": [
+      "lush_1.jpg",
+      "lush_2.jpg",
+      "lush_3.jpg",
+      "lush_4.jpg",
+      "lush_5.jpg",
+      "lush_6.jpg"
+    ],
+    "download": "lush_house.holoprint.mcpack"
+  },
+    {
     "title": "Simple House Bundle",
     "author": "Khangbo84",
     "desc": "Toàn bộ ngôi nhà đơn giản\n Lưu ý:Đây là holoprint,bạn cần cài pack và đặt armor stand để sử dụng",
