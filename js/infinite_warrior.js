@@ -134,7 +134,7 @@ const CONFIG = {
         chargeInterval: 4.2, chargeSpeed: 8, chargeFrames: 38, windupFrames: 36,    // lướt (windup = thời gian báo trước)
         enrageHpPct: 0.3, enrageSpeedMult: 1.4,
         towerInterval: 4.8, finalInterval: 4.5, finalEnrageInterval: 3.5,          // nhịp tung chiêu riêng (tầng 30 nhanh hơn)
-        summonCount: 4, meteorCount: 5, finalMeteorCount: 7, meteorDmg: 75, meteorRadius: 70, meteorDelay: 52,
+        summonCount: 4, meteorCount: 5, finalMeteorCount: 7, meteorDmg: 50, meteorRadius: 40, meteorDelay: 52,
         beamDmg: 60, beamWidth: 36, slamDmg: 50, slamRadius: 175, teleportDmg: 45,
         shieldSec: 4, shieldReduce: 0.7, spiralDmg: 14,
         fanDmg: 30, crossDmg: 70, poolDmg: 33, sweepDmg: 30, stunSec: 1.0,        // kỹ năng mới
