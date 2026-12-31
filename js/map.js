@@ -12,9 +12,9 @@ let currentCategory = "all";
 
 /* ===== FETCH ===== */
 Promise.all([
-  fetch("maps.json").then(r => r.json()),
+  fetch("../configuration/maps.json").then(r => r.json()),
   // series.json lỗi hoặc thiếu thì trang vẫn hiện card bình thường
-  fetch("series.json").then(r => r.json()).catch(e => { console.warn("series.json:", e); return []; })
+  fetch("../configuration/series.json").then(r => r.json()).catch(e => { console.warn("series.json:", e); return []; })
 ]).then(([maps, config]) => {
   packs = maps;
   series = config;
