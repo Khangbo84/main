@@ -23,8 +23,6 @@ Promise.all([
 ]).then(([maps, seriesData]) => {
   packs = maps;
   series = seriesData;
-  const banner = document.getElementById("banner");
-  if (packs[0]) banner.src = config.imgPath + packs[0].image;
   applyFilter();
 });
 
