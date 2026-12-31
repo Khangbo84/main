@@ -1,5 +1,27 @@
 [
   {
+    "title": "The Winter Island",
+    "desc": "The Winter Island It is one of four maps in the Parkour Seasons Island series.Returning to Minecraft, the Deep Freeze update will bring new experiences and features such as:\n+Ice boots\n+Icicle\n+Ice Snake\n+Ice ball\n...",
+    "category": "map",
+    "type": "parkours",
+    "image": "the_winter_island.jpg",
+
+    "gallery": [
+      "twi_1.jpg",
+      "twi_2.jpg",
+      "twi_3.jpg",
+      "twi_4.jpg",
+      "twi_5.jpg",
+      "twi_6.jpg",
+      "twi_7.jpg",
+      "twi_8.jpg"
+    ],
+    "changelog":"Init release",
+    "version": "Minecraft Bedrock 26.71+",
+    "link-youtube":"https://youtu.be/9rDlaXXf-i4?si=Q_bkBJ11JR94CyRa",
+    "download": "the-winter-island.mctemplate"
+  },
+  {
     "title": "Parkour 25 levels (v2.3)",
     "desc": "Parkour 25 levels with different terrains and biomes ,the final level has a tower and Easter eggs for you to explore. Download now!\nWarning:This is a template world so after importing click create",
     "category": "map",
