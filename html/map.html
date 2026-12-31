@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>K Games Minecraft Project</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Paytone+One&family=Outfit:wght@700&display=swap">
+  <link rel="stylesheet" href="map.css">
+</head>
+
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="header">
+  <h1>K Games Minecraft Project</h1>
+  <p>Maps • Addons • Textures</p>
+</header>
+
+<!-- ===== BANNER (thay file banner.jpg) ===== -->
+<img id="banner" class="banner" alt="">
+
+<!-- ===== SEARCH ===== -->
+<div class="controls">
+  <input id="search" type="search" placeholder="Search by name..." aria-label="Search by name">
+</div>
+
+<!-- ===== CATEGORY ===== -->
+<div class="category-filter">
+  <button data-cat="all" class="active">All</button>
+  <button data-cat="map">Maps</button>
+  <button data-cat="addon">Addons</button>
+  <button data-cat="texture">Textures</button>
+</div>
+
+<!-- ===== GRID ===== -->
+<div id="series"></div>
+<div id="grid" class="grid"></div>
+<p id="empty" class="empty" hidden>No results. Try another name.</p>
+
+
+<!-- ===== POPUP ===== -->
+<div id="popup" class="popup hidden">
+  <div class="popup-overlay"></div>
+
+  <div class="popup-box">
+    <button class="btn popup-close" aria-label="Close">✕</button>
+
+    <img id="popup-cover" class="popup-cover">
+
+    <div class="popup-content">
+      <h2 id="popup-title"></h2>
+      <p id="popup-desc"></p>
+
+      <div id="popup-gallery" class="popup-gallery"></div>
+
+      <p id="popup-version"></p>
+
+      <a id="popup-download" class="btn popup-download" target="_blank">
+        Download
+      </a>
+    </div>
+  </div>
+</div>
+
+
+<!-- ===== IMAGE VIEWER ===== -->
+<div id="imgViewer" class="img-viewer hidden">
+  <div class="img-overlay"></div>
+  <img id="imgViewerSrc">
+</div>
+
+<script src="map.js"></script>
+</body>
+</html>
