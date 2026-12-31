@@ -1,6 +1,11 @@
 let packs = [];
 let series = [];
 const MAX_SERIES = 3;
+const config = {
+  imgPath: "../banner/maps/",
+  galleryPath: "../gallery/maps/",
+  downloadPath: "../download/map/"
+};
 
 const grid = document.getElementById("grid");
 const search = document.getElementById("search");
@@ -15,12 +20,11 @@ Promise.all([
   fetch("../configuration/maps.json").then(r => r.json()),
   // series.json lỗi hoặc thiếu thì trang vẫn hiện card bình thường
   fetch("../configuration/series.json").then(r => r.json()).catch(e => { console.warn("series.json:", e); return []; })
-]).then(([maps, config]) => {
+]).then(([maps, seriesData]) => {
   packs = maps;
-  series = config;
+  series = seriesData;
   const banner = document.getElementById("banner");
-  banner.onerror = () => { banner.onerror = null; if (packs[0]) banner.src = packs[0].image; };
-  banner.src = "banner.jpg";
+  if (packs[0]) banner.src = config.imgPath + packs[0].image;
   applyFilter();
 });
 
@@ -35,7 +39,7 @@ function el(tag, className, text){
 function createCard(p, inSeries){
   const c = el("button", "card");
   const img = el("img");
-  img.src = p.image;
+  img.src = config.imgPath + p.image;
   img.alt = "";
   const body = el("span", "card-body");
   if (!inSeries) body.append(el("span", "type", p.type));
@@ -64,7 +68,7 @@ function renderSeries(show){
     if (!items.length) continue;
 
     const section = el("section", "series");
-    section.style.setProperty("--bg", `url("${new URL(s.image || items[0].image, location.href).href}")`);
+    section.style.setProperty("--bg", `url("${new URL(config.imgPath + (s.image || items[0].image), location.href).href}")`);
     const row = el("div", "series-row");
     items.forEach(p => { used.add(p.title); row.append(createCard(p, true)); });
     section.append(el("h2", "", s.header), el("p", "", s.desc));
@@ -110,20 +114,21 @@ document.querySelectorAll(".category-filter button").forEach(btn => {
 function openPopup(data) {
   document.body.classList.add("no-scroll"); //  khóa nền
 
-  document.getElementById("popup-cover").src = data.image;
+  document.getElementById("popup-cover").src = config.imgPath + data.image;
   document.getElementById("popup-title").textContent = data.title;
   document.getElementById("popup-desc").textContent = data.desc || "";
   document.getElementById("popup-version").textContent = data.version || "";
-  document.getElementById("popup-download").href = data.download || "#";
+  document.getElementById("popup-download").href = data.download ? config.downloadPath + data.download : "#";
 
   const gallery = document.getElementById("popup-gallery");
   gallery.innerHTML = "";
 
   if (Array.isArray(data.gallery)) {
     data.gallery.forEach(src => {
+      const imageSrc = config.galleryPath + src;
       const img = document.createElement("img");
-      img.src = src;
-      img.onclick = () => openImage(src);
+      img.src = imageSrc;
+      img.onclick = () => openImage(imageSrc);
       gallery.appendChild(img);
     });
   }
