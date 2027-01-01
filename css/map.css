@@ -197,6 +197,25 @@ h1, h2, .card-title { font-family: 'Outfit', system-ui, sans-serif; }
   padding: 16px;
 }
 
+.popup-changelog label {
+  display: block;
+  margin: 16px 0 8px;
+  font-weight: 700;
+}
+
+#popup-changelog-version {
+  width: 100%;
+  padding: 10px;
+  font: inherit;
+  background: #fff;
+  border: 2px solid #d9d5cc;
+  border-radius: 6px;
+}
+
+#popup-changelog {
+  white-space: pre-line;
+}
+
 /* ===== GALLERY DỌC ===== */
 .popup-gallery {
   display: flex;
