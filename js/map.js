@@ -12,6 +12,9 @@ const search = document.getElementById("search");
 const seriesBox = document.getElementById("series");
 const empty = document.getElementById("empty");
 const popup = document.getElementById("popup");
+const changelogSection = document.getElementById("popup-changelog-section");
+const changelogVersion = document.getElementById("popup-changelog-version");
+const changelogContent = document.getElementById("popup-changelog");
 
 let currentCategory = "all";
 
@@ -108,6 +111,39 @@ document.querySelectorAll(".category-filter button").forEach(btn => {
   };
 });
 
+function renderChangelog(changelog){
+  changelogVersion.innerHTML = "";
+
+  const entries = typeof changelog === "string"
+    ? [["Current version", changelog]]
+    : changelog && typeof changelog === "object" && !Array.isArray(changelog)
+      ? Object.entries(changelog)
+      : [];
+
+  if (!entries.length) {
+    changelogSection.hidden = true;
+    changelogContent.textContent = "";
+    return;
+  }
+
+  entries.forEach(([version]) => {
+    const option = document.createElement("option");
+    option.value = version;
+    option.textContent = version;
+    changelogVersion.appendChild(option);
+  });
+
+  const updateContent = () => {
+    const selectedEntry = entries.find(([version]) => version === changelogVersion.value);
+    changelogContent.textContent = selectedEntry ? selectedEntry[1] : "";
+  };
+
+  changelogVersion.onchange = updateContent;
+  changelogVersion.value = entries[0][0];
+  updateContent();
+  changelogSection.hidden = false;
+}
+
 /* ===== POPUP ===== */
 function openPopup(data) {
   document.body.classList.add("no-scroll"); //  khóa nền
@@ -117,6 +153,7 @@ function openPopup(data) {
   document.getElementById("popup-desc").textContent = data.desc || "";
   document.getElementById("popup-version").textContent = data.version || "";
   document.getElementById("popup-download").href = data.download ? config.downloadPath + data.download : "#";
+  renderChangelog(data.changelog);
 
   const gallery = document.getElementById("popup-gallery");
   gallery.innerHTML = "";
